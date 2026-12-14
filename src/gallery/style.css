@@ -8,7 +8,7 @@ html,body{margin:0}
 body{min-height:100svh;background:radial-gradient(ellipse at 70% -10%,#4a2116 0%,#24120d 45%,var(--bg) 80%) fixed}
 a{color:inherit}
 button{font:inherit;color:inherit}
-#stage{position:fixed;inset:0;width:100vw;height:100vh;z-index:1;pointer-events:none;display:block}
+#stage{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:block}
 
 .topbar{position:sticky;top:0;z-index:5;display:flex;align-items:baseline;gap:12px;height:58px;padding:18px clamp(16px,4vw,48px) 0;background:linear-gradient(#1a0f0cf2,#1a0f0cd9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .brand{text-decoration:none;font-size:17px;letter-spacing:.02em}

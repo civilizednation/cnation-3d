@@ -86,8 +86,11 @@ let height = 0;
 function frame() {
   requestAnimationFrame(frame);
   const dt = Math.min(clock.getDelta(), 0.1);
-  const w = window.innerWidth;
-  const h = window.innerHeight;
+  // Measure the canvas itself, not window.inner*: on mobile Safari the two differ
+  // while the address bar shows/hides, which stretched previews onto the text.
+  const c = renderer.domElement.getBoundingClientRect();
+  const w = c.width;
+  const h = c.height;
   if (w !== width || h !== height) {
     width = w;
     height = h;
@@ -100,7 +103,9 @@ function frame() {
   for (const view of views) {
     if (!view.el.isConnected) { view.dispose(); continue; }
     const r = view.el.getBoundingClientRect();
-    if (r.bottom < 0 || r.top > h || r.right < 0 || r.left > w || r.width < 2 || r.height < 2) continue;
+    const left = r.left - c.left;
+    const top = r.top - c.top;
+    if (top + r.height < 0 || top > h || left + r.width < 0 || left > w || r.width < 2 || r.height < 2) continue;
     view.player.update(dt);
     view.character.rotation.y += view.spin * dt;
     const aspect = r.width / r.height;
@@ -111,9 +116,9 @@ function frame() {
       view.camera.updateProjectionMatrix();
     }
     view.controls?.update();
-    const y = h - r.bottom;
-    renderer.setViewport(r.left, y, r.width, r.height);
-    renderer.setScissor(r.left, y, r.width, r.height);
+    const y = h - (top + r.height);
+    renderer.setViewport(left, y, r.width, r.height);
+    renderer.setScissor(left, y, r.width, r.height);
     renderer.render(view.scene, view.camera);
   }
 }
