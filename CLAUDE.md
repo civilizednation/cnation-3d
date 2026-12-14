@@ -15,7 +15,8 @@
    - 파일 상단에 품질 기준 주석 두 줄
    - `export const meta = { id, name, nameEn, description, tags, motions, defaultMotion, added }`
    - `export function create(options) { const b = createBuilder({ name, ...options }); ...; return b.finish(); }`
-2. 움직이는 부위는 `b.pivot(RIG.xxx, ...)`로 만든다 (`src/core/rig.js`). 표준 관절 이름을 쓰면 idle · walk · wave · hop을 그대로 쓸 수 있다.
+2. 움직이는 부위는 `b.pivot(RIG.xxx, ...)`로 만든다 (`src/core/rig.js`). 표준 관절 이름을 쓰면 idle · walk · wave · hop · swing · cheer를 그대로 쓸 수 있다.
+   손에 드는 물건(라켓 등)은 `RIG.rightHand` 손목 관절에 붙인다 (`src/characters/kogi/index.js` 참고).
    키 약 4~5 단위, y=0에 서고 +Z를 보게 만든다.
 3. `src/characters/index.js`의 목록에 추가 → 갤러리·`catalog.json`·드롭인 스크립트에 자동 반영.
 4. 검증: `npm run build` 후 갤러리에서 정면·측면·뒤·위, 모든 동작 확인 + 예산 OK 확인. 결과 수치를 사용자에게 보고.

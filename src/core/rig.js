@@ -8,6 +8,7 @@
 //   ├─ Body        pivot at the hips
 //   │  ├─ Head     pivot at the neck
 //   │  ├─ Left arm / Right arm   pivots at the shoulders
+//   │     └─ Left hand / Right hand  optional wrist pivots for held items (racket…)
 //   └─ Left foot / Right foot    stay on the ground (children of root)
 //
 // Characters face +Z, stand on y = 0 and are roughly 4–5 units tall.
@@ -19,6 +20,8 @@ export const RIG = {
   rightArm: 'Right arm',
   leftFoot: 'Left foot',
   rightFoot: 'Right foot',
+  leftHand: 'Left hand', // optional
+  rightHand: 'Right hand', // optional
 };
 
 /** Finds the joints of a character (also works on clones). Missing joints are null. */

@@ -30,6 +30,7 @@ const motion = new MotionPlayer(santa, { motion: 'walk' });
 | id | 이름 | 동작 | 삼각형 · 호출 (game) |
 |---|---|---|---|
 | `santa` | 산타 할아버지 | 대기 · 걷기 · 손 흔들기 · 깡충 | 9,392 · 6 |
+| `kogi` | 콕이 (셔틀콕) | 대기 · 걷기 · 스매시 · 만세 · 손 흔들기 · 깡충 | 8,192 · 7 |
 
 새 캐릭터는 Claude에게 "cnation-3d에 ○○ 캐릭터 추가해줘"라고 요청하면 [CLAUDE.md](CLAUDE.md)의 절차대로 만들어집니다.
 

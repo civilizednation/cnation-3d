@@ -177,6 +177,15 @@ export function createBuilder({
     return attach(parent, object, abs);
   }
 
+  /** Cylinder along Y (sticks, handles, quills). Radial segments follow the preset. */
+  function cylinder(meshName, radiusTop, radiusBottom, height, m, parent, position, rotation = [0, 0, 0]) {
+    const geometry = new THREE.CylinderGeometry(radiusTop, radiusBottom, height, Math.max(6, d.tubeRadial), 1);
+    const object = new THREE.Mesh(geometry, m);
+    object.name = meshName;
+    object.rotation.set(...rotation);
+    return attach(parent, object, position);
+  }
+
   function box(meshName, size, m, parent, position) {
     const object = new THREE.Mesh(new THREE.BoxGeometry(...size), m);
     object.name = meshName;
@@ -196,7 +205,7 @@ export function createBuilder({
     return root;
   }
 
-  return { root, d, mat, basic, attach, pivot, ellipsoid, mesh, lathe, ring, sweep, extrude, box, finish };
+  return { root, d, mat, basic, attach, pivot, ellipsoid, mesh, lathe, ring, sweep, extrude, cylinder, box, finish };
 }
 
 // Bakes every mesh directly under `group` into one geometry, storing each

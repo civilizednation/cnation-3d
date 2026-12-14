@@ -45,7 +45,7 @@
 | 속성 | 기본값 | 설명 |
 |---|---|---|
 | `data-cnation-3d` | – | 캐릭터 id |
-| `data-motion` | 캐릭터 기본 동작 | `idle` 대기 · `walk` 걷기 · `wave` 손 흔들기 · `hop` 깡충 |
+| `data-motion` | 캐릭터 기본 동작 | `idle` 대기 · `walk` 걷기 · `wave` 손 흔들기 · `hop` 깡충 · `swing` 스매시 · `cheer` 만세 (캐릭터마다 `catalog.json`의 motions 참고) |
 | `data-rotate` | `false` | 천천히 회전 |
 | `data-interactive` | `false` | 드래그로 돌려보기 |
 | `data-preset` | `game` | `game` · `hero` (크게 보여줄 때만) |
@@ -98,7 +98,7 @@ const motion = new MotionPlayer(santa, { motion: 'idle' });
 
 // 매 프레임
 const moved = motion.update(dt);              // walk 중 이동 거리(모델 단위, scale 전)
-motion.play('walk');                          // idle · walk · wave · hop (부드럽게 전환)
+motion.play('walk');                          // idle · walk · wave · hop · swing · cheer (부드럽게 전환)
 ```
 
 - `three`는 게임이 가진 것을 같이 쓴다 (peer dependency). 중복으로 들어가지 않는다.

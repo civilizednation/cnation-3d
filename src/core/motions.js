@@ -87,6 +87,7 @@ export const MOTIONS = {
       s.t += dt;
       const ease = Math.min(1, s.t / 0.35);
       pose.rightArm.rz = (2.2 + 0.32 * Math.sin(s.t * 7.5)) * ease;
+      pose.rightHand.rz = -pose.rightArm.rz * 0.85; // keep a held item upright
       pose.rightArm.rx = -0.25 * ease;
       pose.leftArm.rz = -0.06;
       pose.body.rz = -0.045 * ease;
@@ -112,6 +113,61 @@ export const MOTIONS = {
     },
   },
 };
+
+// Smash: wind up overhead, whip the wrist through contact, follow through.
+// Keys: [u, arm rx, hand rx, body ry, body rx]
+const SWING_KEYS = [
+  [0, 0, 0, 0, 0],
+  [0.3, -2.5, -0.2, -0.35, -0.08],
+  [0.45, -2.9, 2.6, 0.1, 0],
+  [0.58, -0.7, 2.0, 0.3, 0.12],
+  [0.85, 0, 0, 0, 0],
+  [1, 0, 0, 0, 0],
+];
+
+function sampleKeys(keys, u, column) {
+  let i = 0;
+  while (i < keys.length - 2 && u > keys[i + 1][0]) i++;
+  const [a, b] = [keys[i], keys[i + 1]];
+  const t = Math.min(1, Math.max(0, (u - a[0]) / (b[0] - a[0])));
+  const e = t * t * (3 - 2 * t);
+  return a[column] + (b[column] - a[column]) * e;
+}
+
+Object.assign(MOTIONS, {
+  swing: {
+    label: '스매시',
+    create: () => ({ t: 0 }),
+    update(s, dt, pose) {
+      s.t += dt;
+      const u = (s.t % 1.6) / 1.6;
+      pose.rightArm.rx = sampleKeys(SWING_KEYS, u, 1);
+      pose.rightHand.rx = sampleKeys(SWING_KEYS, u, 2);
+      pose.body.ry = sampleKeys(SWING_KEYS, u, 3);
+      pose.body.rx = sampleKeys(SWING_KEYS, u, 4);
+      pose.leftArm.rx = -0.6 * Math.sin(Math.PI * Math.min(1, u / 0.45)) * (u < 0.6 ? 1 : 0);
+      const jump = u > 0.32 && u < 0.62 ? Math.sin(((u - 0.32) / 0.3) * Math.PI) * 0.35 : 0;
+      for (const key of ['body', 'leftFoot', 'rightFoot']) pose[key].py = jump;
+      pose.head.rz = 0.05 * Math.sin(s.t * 3);
+    },
+  },
+
+  cheer: {
+    label: '만세',
+    create: () => ({ t: 0 }),
+    update(s, dt, pose) {
+      s.t += dt;
+      const ease = Math.min(1, s.t / 0.3);
+      const pump = Math.sin(s.t * 8);
+      pose.leftArm.rz = -(2.35 + 0.2 * pump) * ease;
+      pose.rightArm.rz = (2.35 + 0.2 * pump) * ease;
+      pose.rightHand.rz = -pose.rightArm.rz * 0.9; // racket stays pointing up
+      const h = 0.12 * Math.abs(Math.sin(s.t * 4));
+      for (const key of ['body', 'leftFoot', 'rightFoot']) pose[key].py = h;
+      pose.head.rz = 0.08 * Math.sin(s.t * 4);
+    },
+  },
+});
 
 export const MOTION_NAMES = Object.keys(MOTIONS);
 

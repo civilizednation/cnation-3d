@@ -3,8 +3,9 @@
 //   2. import it here and add it to the list
 // It then shows up in the gallery, the catalog.json and the drop-in script.
 import * as santa from './santa/index.js';
+import * as kogi from './kogi/index.js';
 
-export const characters = [santa];
+export const characters = [santa, kogi];
 
 export function getCharacter(id) {
   return characters.find(c => c.meta.id === id) || null;
