@@ -1,0 +1,25 @@
+{
+  "name": "cnation-3d",
+  "version": "0.1.0",
+  "description": "cnation 3D 캐릭터 보관함: Three.js로 코드로 만든 경량 캐릭터 라이브러리와 미리보기 갤러리",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./characters/*": "./src/characters/*/index.js"
+  },
+  "files": ["src/core", "src/characters", "src/embed", "src/index.js"],
+  "sideEffects": false,
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build && vite build -c vite.widget.config.js && node scripts/catalog.mjs",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "peerDependencies": {
+    "three": ">=0.160.0"
+  },
+  "devDependencies": {
+    "three": "^0.182.0",
+    "vite": "^7.3.0"
+  }
+}
