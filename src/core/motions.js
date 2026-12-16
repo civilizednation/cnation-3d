@@ -46,6 +46,7 @@ function foot(p, s) {
 export const MOTIONS = {
   idle: {
     label: '대기',
+    loop: (Math.PI * 2) / 0.7, // seconds per seamless loop (used when baking to GLB)
     create: () => ({ t: 0 }),
     update(s, dt, pose) {
       s.t += dt;
@@ -60,6 +61,7 @@ export const MOTIONS = {
 
   walk: {
     label: '걷기',
+    loop: CYCLE, // seconds per seamless loop (used when baking to GLB)
     create: player => ({ phase: player.startPhase % (Math.PI * 2) }),
     update(s, dt, pose, player) {
       s.phase = (s.phase + (dt * Math.PI * 2 * player.cadence) / CYCLE) % (Math.PI * 2);
@@ -82,6 +84,7 @@ export const MOTIONS = {
 
   wave: {
     label: '손 흔들기',
+    loop: (Math.PI * 4) / 3.75, // seconds per seamless loop (used when baking to GLB)
     create: () => ({ t: 0 }),
     update(s, dt, pose) {
       s.t += dt;
@@ -99,6 +102,7 @@ export const MOTIONS = {
 
   hop: {
     label: '깡충',
+    loop: 0.8, // seconds per seamless loop (used when baking to GLB)
     create: () => ({ t: 0 }),
     update(s, dt, pose) {
       s.t += dt;
@@ -137,6 +141,7 @@ function sampleKeys(keys, u, column) {
 Object.assign(MOTIONS, {
   swing: {
     label: '스매시',
+    loop: 1.6, // seconds per seamless loop (used when baking to GLB)
     create: () => ({ t: 0 }),
     update(s, dt, pose) {
       s.t += dt;
@@ -154,6 +159,7 @@ Object.assign(MOTIONS, {
 
   cheer: {
     label: '만세',
+    loop: Math.PI / 2, // seconds per seamless loop (used when baking to GLB)
     create: () => ({ t: 0 }),
     update(s, dt, pose) {
       s.t += dt;

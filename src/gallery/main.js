@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { characters, getCharacter, createCharacter } from '../characters/index.js';
 import { MotionPlayer, MOTIONS } from '../core/motions.js';
+import { bakeMotions } from '../core/bake.js';
 import { PRESETS } from '../core/quality.js';
 import {
   BUDGET, setupRenderer, createStudioScene, createBlobShadow, frameCharacter, describe, disposeObject,
@@ -302,8 +303,9 @@ function renderDetail(id) {
           <div id="snippet"></div>
           <div class="actions" style="margin-top:12px">
             <button class="btn" id="walk-here" aria-pressed="false">이 페이지에서 걸어다니게 하기</button>
-            <button class="btn" id="glb">GLB 다운로드</button>
+            <button class="btn" id="glb">GLB 다운로드 (움직임 ${meta.motions.length}개 포함)</button>
           </div>
+          <p class="hint" style="margin-top:10px">GLB 안에 ${meta.motions.map(m => MOTIONS[m].label).join(' · ')}이(가) 이름 붙은 애니메이션으로 들어가요. 블렌더·유니티·웹 3D 뷰어에서 골라 재생할 수 있어요 (걷기는 제자리 걸음).</p>
         </div>
       </div>
     </div>`;
@@ -366,7 +368,8 @@ function renderDetail(id) {
     try {
       const { GLTFExporter } = await import('three/addons/exporters/GLTFExporter.js');
       const model = createCharacter(id, PRESETS[view.preset]);
-      const glb = await new GLTFExporter().parseAsync(model, { binary: true });
+      const animations = bakeMotions(model, meta.motions);
+      const glb = await new GLTFExporter().parseAsync(model, { binary: true, animations });
       disposeObject(model);
       const url = URL.createObjectURL(new Blob([glb], { type: 'model/gltf-binary' }));
       const link = document.createElement('a');

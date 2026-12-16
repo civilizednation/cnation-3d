@@ -107,6 +107,26 @@ motion.play('walk');                          // idle · walk · wave · hop · 
 - 걸을 때 발이 미끄러지지 않으려면 캐릭터를 `moved × scale`만큼 앞으로 옮긴다.
 - 렌더러 설정은 `setupRenderer(renderer)`, 조명은 `createStudioScene(renderer)`를 참고한다.
 
+## E. GLB 파일로 가져가기 (블렌더 · 유니티 · 다른 3D 도구)
+
+갤러리 상세 화면의 **GLB 다운로드** 버튼을 누르면 캐릭터 모양과 그 캐릭터의 **모든 움직임**이
+파일 하나(`<id>-<프리셋>.glb`)에 담겨요. 움직임은 `idle`, `walk`, `swing`처럼 이름 붙은
+애니메이션 클립으로 들어가고, 끝과 처음이 이어져서 무한 반복해도 끊기지 않아요.
+걷기는 제자리 걸음이에요 (앞으로 이동은 쓰는 쪽에서).
+
+코드에서 직접 만들 때:
+
+```js
+import { createCharacter, bakeMotions } from 'cnation-3d';
+import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
+
+const kogi = createCharacter('kogi');
+const animations = bakeMotions(kogi, ['idle', 'swing', 'cheer']); // AnimationClip[]
+const glb = await new GLTFExporter().parseAsync(kogi, { binary: true, animations });
+```
+
+`bakeMotions`의 결과는 Three.js `AnimationMixer`로 바로 재생할 수도 있어요.
+
 ## 캐릭터가 업데이트되면?
 
 - A·B·C: 스크립트 주소가 같으므로 cnation-3d가 배포되면 자동으로 최신 캐릭터가 나온다 (캐시로 최대 10분).
